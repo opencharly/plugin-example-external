@@ -11,3 +11,36 @@
 discover:
     - path: candy
       recursive: true
+
+# ---------------------------------------------------------------------------
+# THE BED for this plugin.
+#
+# A `kind:local` TEMPLATE installs nothing (`candy: []` is required there) and
+# carries no plan — the checks live on the deploy that composes it. The deploy
+# is `disposable: true`, so `charly check run` may create and remove it.
+#
+# The steps are the plugin candy's own acceptance checks, run on the host
+# through `${CHARLY_BIN}` — the ACTIVE binary, stamped by the check runtime's
+# var resolver — so the run measures the binary under test, never a stale
+# install from PATH.
+# ---------------------------------------------------------------------------
+plugin-example-external-bed-base:
+  local:
+    description: 'Minimal kind:local template for the plugin-example-external bed: installs nothing and
+      carries no plan; the checks live on the deploy that composes it.'
+    candy: []
+check-plugin-example-external-verb:
+  local:
+    from: plugin-example-external-bed-base
+    host: local
+    disposable: true
+    lifecycle: test
+    plan:
+    - check: "the externalprobe verb dispatches through the provider registry and passes \u2014 transport-invisible\
+        \ (compiled-in in the default build, out-of-process when not selected); the plugin_input marker\
+        \ round-trips author -> provider -> result"
+      id: externalprobe-dispatches
+      externalprobe:
+        marker: external-plugin-ok
+      context:
+      - runtime
