@@ -1,7 +1,7 @@
 # AGENTS.md — plugin-example-external
 
 Standalone plugin repo for the `externalprobe` capability
-(`verb:externalprobe`) — the reference dual-placement plugin. The plugin is a Go
+(`verb:externalprobe`) — the reference out-of-tree plugin. The plugin is a Go
 module at `candy/plugin-example-external/` (module path
 `github.com/opencharly/plugin-example-external/candy/plugin-example-external`);
 the root `charly.yml` only declares `discover: candy` so the repo is a project
@@ -11,7 +11,7 @@ Canonical files:
 
 - `candy/plugin-example-external/charly.yml` — the `plugin-example-external:`
   candy entity (`plugin:` block, `plan:` check).
-- `candy/plugin-example-external/plugin.go` — the provider (`NewProvider()` +
+- `candy/plugin-example-external/plugin.go` — the check verb (`NewCheckVerb()` +
   `NewMeta()`).
 - `candy/plugin-example-external/schema/externalprobe.cue` — the self-contained
   `#ExternalprobeInput`.
@@ -43,8 +43,9 @@ Canonical files:
 - Edit the `plugin-example-external:` candy entity, the Go source, and
   `schema/externalprobe.cue` **together** — the schema is the single source for
   the `params/` struct.
-- The plugin is **dual-placement** (compiled-in or served over go-plugin gRPC);
-  keep both paths working and do not describe it as one placement only.
+- The plugin is a compiled-in kit check verb (`kit.CheckVerbProvider` via
+  `NewCheckVerb()` + `NewMeta()`); charly registers it in-process from
+  `compiled_plugins:`.
 
 ## Landing
 
