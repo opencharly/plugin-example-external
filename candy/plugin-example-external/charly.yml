@@ -1,24 +1,21 @@
 plugin-example-external:
     candy:
         description: |-
-            Reference DUAL-PLACEMENT charly plugin — ONE provider, two placements. Its
-            importable provider package (NewProvider/NewMeta, serving the externalprobe
-            check verb + its self-contained CUE schema over the SDK Describe channel) is
-            COMPILED INTO charly when this candy is listed in charly.yml
-            `compiled_plugins:` (the default — registered in-process via
-            registerCompiledPlugin), and the SAME provider is served OUT-OF-PROCESS over
-            go-plugin gRPC by the cmd/serve shim (host-built + connected via
-            LocalTransport) when it is NOT selected. The placement is invisible above the
-            provider registry — the verb dispatches identically either way, with no
-            authoring change. The companion of the built-in candy/plugin-example; the
-            out-of-process build/deploy legs are demonstrated by
-            candy/plugin-example-step / -builder / -deploy / -command.
+            Reference out-of-tree charly plugin for the `externalprobe` check verb (a
+            deterministic pass-with-marker probe). Its importable provider package
+            (`NewCheckVerb()` + `NewMeta()` on the sdk/kit check-verb contract, with the
+            self-contained CUE schema served over the SDK Describe channel) is COMPILED
+            INTO charly in-process when this candy is listed in charly.yml
+            `compiled_plugins:`, or fetched and served out-of-process by `cmd/serve`
+            through `transport.Main` (sdk.CheckRow answers the check row from the
+            validated #CheckInput with the same RunVerb, D-PROTO-3). The companion of
+            the built-in candy/plugin-example.
         plugin:
             providers:
                 - verb:externalprobe
             source: github.com/opencharly/plugin-example-external/candy/plugin-example-external
         plan:
-            - check: the externalprobe verb dispatches through the provider registry and passes — transport-invisible (compiled-in in the default build, out-of-process when not selected); the plugin_input marker round-trips author -> provider -> result
+            - check: the externalprobe verb dispatches through the provider registry and passes; the plugin_input marker round-trips author -> provider -> result
               id: externalprobe-dispatches
               externalprobe:
                 marker: external-plugin-ok

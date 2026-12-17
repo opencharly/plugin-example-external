@@ -1,14 +1,11 @@
-// Command serve is the OUT-OF-PROCESS entrypoint for the externalprobe plugin: a
-// thin shim that serves the importable provider over go-plugin gRPC. The SAME
-// provider compiles INTO charly in-process (charly imports the parent package and
-// registers NewProvider()/NewMeta()); this binary is built + connected only when
-// the plugin is NOT compiled into the running charly (the coexist path —
-// loadProjectPlugins builds it on the host and connects via LocalTransport).
+// Command serve is the OUT-OF-PROCESS entrypoint for the externalprobe verb plugin: a thin shim
+// serving the importable CharlyServer over go-plugin gRPC (the SAME server compiles INTO charly
+// in-process via plugins_generated.go, its default compiled-in placement).
 package main
 
 import (
 	externalprobe "github.com/opencharly/plugin-example-external/candy/plugin-example-external"
-	"github.com/opencharly/sdk"
+	"github.com/opencharly/spec/transport"
 )
 
-func main() { sdk.Serve(externalprobe.NewProvider(), externalprobe.NewMeta()) }
+func main() { transport.Main(externalprobe.NewServer(), externalprobe.CLIMain) }
