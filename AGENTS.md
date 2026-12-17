@@ -11,8 +11,10 @@ Canonical files:
 
 - `candy/plugin-example-external/charly.yml` — the `plugin-example-external:`
   candy entity (`plugin:` block, `plan:` check).
-- `candy/plugin-example-external/plugin.go` — the check verb (`NewCheckVerb()` +
-  `NewMeta()`).
+- `candy/plugin-example-external/plugin.go` — the check verb (`NewCheckVerb()`,
+  `NewMeta()`, `NewServer()` for the fetched placement).
+- `candy/plugin-example-external/cmd/serve/main.go` — the out-of-process
+  entrypoint (`transport.Main`).
 - `candy/plugin-example-external/schema/externalprobe.cue` — the self-contained
   `#ExternalprobeInput`.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
@@ -43,9 +45,9 @@ Canonical files:
 - Edit the `plugin-example-external:` candy entity, the Go source, and
   `schema/externalprobe.cue` **together** — the schema is the single source for
   the `params/` struct.
-- The plugin is a compiled-in kit check verb (`kit.CheckVerbProvider` via
-  `NewCheckVerb()` + `NewMeta()`); charly registers it in-process from
-  `compiled_plugins:`.
+- The plugin is a kit check verb (`kit.CheckVerbProvider` via `NewCheckVerb()` +
+  `NewMeta()`); charly registers it in-process from `compiled_plugins:`, and
+  `cmd/serve` serves the same server out-of-process through `sdk.NewCheckRow`.
 
 ## Landing
 

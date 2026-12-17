@@ -6,7 +6,10 @@ plugin-example-external:
             (`NewCheckVerb()` + `NewMeta()` on the sdk/kit check-verb contract, with the
             self-contained CUE schema served over the SDK Describe channel) is COMPILED
             INTO charly in-process when this candy is listed in charly.yml
-            `compiled_plugins:`. The companion of the built-in candy/plugin-example.
+            `compiled_plugins:`, or fetched and served out-of-process by `cmd/serve`
+            through `transport.Main` (sdk.CheckRow answers the check row from the
+            validated #CheckInput with the same RunVerb, D-PROTO-3). The companion of
+            the built-in candy/plugin-example.
         plugin:
             providers:
                 - verb:externalprobe

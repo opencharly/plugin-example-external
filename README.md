@@ -4,7 +4,9 @@ The reference out-of-tree plugin (`verb:externalprobe`).
 
 The plugin's importable provider package serves the `externalprobe` check verb
 on the sdk/kit check-verb contract and its self-contained CUE schema. It is
-compiled into charly in-process when the candy is listed in `compiled_plugins:`.
+compiled into charly in-process when the candy is listed in `compiled_plugins:`,
+or fetched and served out-of-process by `cmd/serve` through `transport.Main` —
+the same server and the same `RunVerb` in both placements.
 
 ## What it provides
 
@@ -34,7 +36,8 @@ Then author the verb in a plan:
 ## Layout
 
 - `candy/plugin-example-external/` — the plugin module: `plugin.go` (the verb
-  + `NewCheckVerb()`/`NewMeta()`), `schema/externalprobe.cue` (the self-contained
+  + `NewCheckVerb()`/`NewMeta()`/`NewServer()`), `cmd/serve/main.go` (the
+  out-of-process entrypoint), `schema/externalprobe.cue` (the self-contained
   `#ExternalprobeInput`), `params/cue_types_gen.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
